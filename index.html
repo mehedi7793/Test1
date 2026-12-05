@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name – CSE Student, Python & AI/ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --surface:#ffffff; --ink:#1a2233; --muted:#55627a; --line:#d3dbe8;
+  --accent:#2f5bea; --accent-ink:#ffffff; --gold:#d99a0b; --code-bg:#f6f8fc; --str:#0a7a4b; --kw:#8a3ffc;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121826;--surface:#1a2233;--ink:#e8edf7;--muted:#a3aec4;--line:#2d3850;--accent:#7b9bff;--accent-ink:#0f1626;--gold:#f2b134;--code-bg:#141b2b;--str:#58d39a;--kw:#c29bff}
+}
+:root[data-theme="dark"]{--bg:#121826;--surface:#1a2233;--ink:#e8edf7;--muted:#a3aec4;--line:#2d3850;--accent:#7b9bff;--accent-ink:#0f1626;--gold:#f2b134;--code-bg:#141b2b;--str:#58d39a;--kw:#c29bff}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px;flex-wrap:wrap}
+.nav b{font-weight:600}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav nav a{color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--accent)}
+/* hero notebook */
+.nb{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:14px 0 0;overflow:hidden}
+.cell{display:grid;grid-template-columns:64px 1fr}
+.gut{font:500 13px/1.7 var(--mono);color:var(--accent);padding:16px 10px 0 14px;border-right:1px solid var(--line);background:var(--code-bg)}
+.gut.out{color:var(--gold)}
+pre{margin:0;padding:16px 18px;font:400 14.5px/1.7 var(--mono);overflow-x:auto;white-space:pre}
+.k{color:var(--kw)}.s{color:var(--str)}.c{color:var(--muted)}
+.out-body{padding:22px 22px 26px}
+.out-body h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;font-weight:600}
+.out-body p{margin:0;max-width:60ch;color:var(--muted);font-size:19px}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:500;text-decoration:none;border:1px solid var(--accent);font-size:16px}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.s{color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.reveal{opacity:0}
+.reveal.on{opacity:1;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1}.reveal.on{transition:none}html{scroll-behavior:auto}}
+/* sections */
+section{padding:56px 0 8px}
+h2{font-size:27px;margin:0 0 20px;letter-spacing:-.01em;font-weight:600}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:34px}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;align-self:start}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:0 0 12px;font-weight:500}
+.facts dd:last-child{margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sk h3{font-size:17px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:400 14px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.proj{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0 0 12px;color:var(--muted);max-width:70ch}
+.card .chips span{font-size:13px}
+.card .links{margin-top:14px;display:flex;gap:16px;font-size:15px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl .it{margin-bottom:22px;position:relative}
+.tl .it::before{content:"";position:absolute;left:-29px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--muted);font-family:var(--mono);font-size:13px}
+.tl h3{margin:2px 0 4px;font-size:18px}
+.tl p{margin:0;color:var(--muted)}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px}
+.contact p{margin:0 0 18px;max-width:55ch}
+footer{padding:44px 0 36px;color:var(--muted);font-size:14px}
+.tg{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:720px){.about{grid-template-columns:1fr}.cell{grid-template-columns:46px 1fr}.gut{padding-left:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <b>Your Name</b>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button class="tg" id="tg" type="button" aria-label="Toggle dark mode">Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="nb" aria-label="Introduction">
+      <div class="cell">
+        <div class="gut">In [1]:</div>
+<pre><span class="k">from</span> portfolio <span class="k">import</span> Student
+
+me = Student(
+    name=<span class="s">"Your Name"</span>,
+    degree=<span class="s">"B.Sc. in CSE"</span>,
+    focus=[<span class="s">"Python"</span>, <span class="s">"Machine Learning"</span>],
+)
+me.introduce()</pre>
+      </div>
+      <div class="cell" style="border-top:1px solid var(--line)">
+        <div class="gut out">Out[1]:</div>
+        <div class="out-body">
+          <h1 class="reveal">Hi, I’m Your Name. I build things with Python and learn how machines learn.</h1>
+          <p class="reveal">CSE student at CUB. I write Python every day and I’m working through machine learning, one model and one dataset at a time.</p>
+          <div class="btns reveal">
+            <a class="btn p" href="#projects">See my projects</a>
+            <a class="btn s" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about">
+        <div>
+          <p>I’m a Computer Science and Engineering student at CUB. I started with Python because it lets me turn an idea into working code quickly, and I stayed because of what it opens up: data analysis, automation, and now AI and machine learning.</p>
+          <p>Right now I’m learning how to prepare data, train models, and judge whether the results can be trusted. I like small projects that I can finish, explain, and improve.</p>
+          <p>I’m looking for internships, research assistant roles, and teammates for hackathons and open-source work.</p>
+        </div>
+        <dl class="facts">
+          <dt>Studying</dt><dd>B.Sc. in CSE, CUB</dd>
+          <dt>Main language</dt><dd>Python</dd>
+          <dt>Learning</dt><dd>Machine learning and deep learning</dd>
+          <dt>Based in</dt><dd>Dhaka, Bangladesh</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="sk"><h3>Programming</h3><div class="chips"><span>Python</span><span>C</span><span>SQL</span><span>Git</span></div></div>
+        <div class="sk"><h3>Data and ML</h3><div class="chips"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>scikit-learn</span></div></div>
+        <div class="sk"><h3>Deep learning</h3><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Jupyter</span></div></div>
+        <div class="sk"><h3>Computer science</h3><div class="chips"><span>Data structures</span><span>Algorithms</span><span>OOP</span><span>Databases</span></div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p style="margin:-8px 0 20px;color:var(--muted)">These are sample entries. Replace them with your own work and real links.</p>
+      <div class="proj">
+        <article class="card">
+          <h3>House price predictor</h3>
+          <p>Trains a regression model on housing data, compares three algorithms, and shows which features drive the price.</p>
+          <div class="chips"><span>Python</span><span>Pandas</span><span>scikit-learn</span></div>
+          <div class="links"><a href="#">Source code</a><a href="#">Notebook</a></div>
+        </article>
+        <article class="card">
+          <h3>Handwritten digit classifier</h3>
+          <p>A small neural network that reads digits from the MNIST dataset, with a plot of accuracy across training epochs.</p>
+          <div class="chips"><span>PyTorch</span><span>Matplotlib</span></div>
+          <div class="links"><a href="#">Source code</a><a href="#">Write-up</a></div>
+        </article>
+        <article class="card">
+          <h3>Student task tracker</h3>
+          <p>A command-line app for managing assignments and deadlines, with reminders and data saved to a local database.</p>
+          <div class="chips"><span>Python</span><span>SQLite</span></div>
+          <div class="links"><a href="#">Source code</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education and learning</h2>
+      <div class="tl">
+        <div class="it"><small>Now</small><h3>B.Sc. in Computer Science and Engineering, CUB</h3><p>Coursework in algorithms, data structures, databases, and software engineering.</p></div>
+        <div class="it"><small>Ongoing</small><h3>Self-study in AI and machine learning</h3><p>Online courses, Kaggle practice, and building small projects from public datasets.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Have an internship, project, or study group in mind? Send me a message and I’ll reply soon.</p>
+        <div class="btns" style="margin:0">
+          <a class="btn p" href="mailto:you@example.com">Email me</a>
+          <a class="btn s" href="#">GitHub</a>
+          <a class="btn s" href="#">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Your Name. Built with HTML and a little Python curiosity.</footer>
+</div>
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.reveal');
+  els.forEach(function(el,i){setTimeout(function(){el.classList.add('on')},300+i*250)});
+  var root=document.documentElement;
+  document.getElementById('tg').addEventListener('click',function(){
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var cur=root.getAttribute('data-theme')||(dark?'dark':'light');
+    root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
